@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cpihldu12wvhc"]
+[gd_scene format=3 uid="uid://cpihldu12wvhc"]
 
-[ext_resource type="Script" path="res://Enemies/DeathDelay.gd" id="1_65scd"]
+[ext_resource type="Script" uid="uid://nkfdyfi1t536" path="res://Enemies/DeathDelay.gd" id="1_65scd"]
 
-[node name="DeathDelay" type="Timer"]
+[node name="DeathDelay" type="Timer" unique_id=1413844639]
 script = ExtResource("1_65scd")

@@ -1,18 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://dtn83xn0u1hpe"]
+[gd_scene format=3 uid="uid://dtn83xn0u1hpe"]
 
 [ext_resource type="FontVariation" uid="uid://dml5osi0xwm0y" path="res://Assets/Font-Precison_Warn.tres" id="1_kobhf"]
-[ext_resource type="Script" path="res://GUI/UncalibrationUI.gd" id="1_uras1"]
+[ext_resource type="Script" uid="uid://cni52n6d818kc" path="res://GUI/UncalibrationUI.gd" id="1_uras1"]
 [ext_resource type="PackedScene" uid="uid://b8klsyyu7k8rx" path="res://GUI/FontExportOverride.tscn" id="3_1dfyx"]
 [ext_resource type="Texture2D" uid="uid://bm8ryhooqhgur" path="res://Assets/execution_indicator.png" id="3_jgahr"]
 
-[node name="UncalibrationUI" type="Control"]
+[node name="UncalibrationUI" type="Control" unique_id=1661937878]
 layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 0
 mouse_filter = 2
 script = ExtResource("1_uras1")
 
-[node name="Uncalibratedheader" type="Label" parent="."]
+[node name="Uncalibratedheader" type="Label" parent="." unique_id=283843699]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -28,9 +28,9 @@ theme_override_font_sizes/font_size = 72
 text = "[!! UNCALIBRATED !!]"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="Uncalibratedheader" instance=ExtResource("3_1dfyx")]
+[node name="FontExportOverride" parent="Uncalibratedheader" unique_id=1939557585 instance=ExtResource("3_1dfyx")]
 
-[node name="TimeLeft" type="Label" parent="."]
+[node name="TimeLeft" type="Label" parent="." unique_id=1100270903]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -49,9 +49,9 @@ theme_override_font_sizes/font_size = 64
 text = "5.0"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="TimeLeft" instance=ExtResource("3_1dfyx")]
+[node name="FontExportOverride" parent="TimeLeft" unique_id=1485696728 instance=ExtResource("3_1dfyx")]
 
-[node name="UncalibrationWindow" type="Timer" parent="."]
+[node name="UncalibrationWindow" type="Timer" parent="." unique_id=945697826]
 
-[node name="ExecutionIcon" type="Sprite2D" parent="."]
+[node name="ExecutionIcon" type="Sprite2D" parent="." unique_id=573696654]
 texture = ExtResource("3_jgahr")

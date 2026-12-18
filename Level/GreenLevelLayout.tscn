@@ -1,20 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://ca5lgf7rf871u"]
+[gd_scene format=3 uid="uid://ca5lgf7rf871u"]
 
 [ext_resource type="Texture2D" uid="uid://0odg6yg4lx3r" path="res://Assets/jade_undergrating.png" id="1_swp5h"]
 [ext_resource type="PackedScene" uid="uid://b8f41ln8a0bfb" path="res://Level/Wall.tscn" id="2_3hp53"]
 [ext_resource type="Texture2D" uid="uid://bpnxpl48m3ndg" path="res://Assets/jade_wall.png" id="3_puduk"]
 [ext_resource type="Texture2D" uid="uid://dyrbgxjdrf5u5" path="res://Assets/jade_beam.png" id="4_8o3pa"]
 
-[node name="GreenLevelLayout" type="Node2D"]
+[node name="GreenLevelLayout" type="Node2D" unique_id=1010037670]
 
-[node name="Floor" type="Polygon2D" parent="."]
+[node name="Floor" type="Polygon2D" parent="." unique_id=645334634]
 texture_repeat = 3
 texture = ExtResource("1_swp5h")
 texture_scale = Vector2(0.8, 4)
 texture_rotation = 1.5708
 polygon = PackedVector2Array(-400, -500, 3520, -500, 3500, 1200, -400, 1200)
 
-[node name="WallOutside" parent="." instance=ExtResource("2_3hp53")]
+[node name="WallOutside" parent="." unique_id=1020711236 instance=ExtResource("2_3hp53")]
 position = Vector2(1916.04, 1905.99)
 
 [node name="WallVisual" parent="WallOutside" index="0"]

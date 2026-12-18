@@ -1,15 +1,15 @@
-[gd_scene load_steps=18 format=3 uid="uid://bn834txfdx660"]
+[gd_scene format=3 uid="uid://bn834txfdx660"]
 
-[ext_resource type="Script" path="res://Player/Guillotine-07.gd" id="1_2uy8n"]
+[ext_resource type="Script" uid="uid://br447dj5gar8l" path="res://Player/Guillotine-07.gd" id="1_2uy8n"]
 [ext_resource type="PackedScene" uid="uid://cpihldu12wvhc" path="res://Enemies/DeathDelay.tscn" id="2_00qgp"]
-[ext_resource type="Shader" path="res://HitFlash.gdshader" id="2_dlrn3"]
+[ext_resource type="Shader" uid="uid://vv3ddf6u7qj5" path="res://HitFlash.gdshader" id="2_dlrn3"]
 [ext_resource type="Texture2D" uid="uid://dfdrywdfoturh" path="res://Assets/guillotine-wings-draft.png" id="4_5julm"]
 [ext_resource type="Texture2D" uid="uid://b4t8skqxmo2rg" path="res://Assets/guillotine-body-draft.png" id="5_aulbw"]
 [ext_resource type="Texture2D" uid="uid://dwry8ylxb6cxu" path="res://Assets/guillotine-head-draft.png" id="6_8bemu"]
 [ext_resource type="Texture2D" uid="uid://t6oqb4tbi8w5" path="res://Assets/guillotine-blade-draft.png" id="7_p2rxt"]
-[ext_resource type="PackedScene" path="res://Utility/HitFlashHandler.tscn" id="9_r8kcf"]
+[ext_resource type="PackedScene" uid="uid://bxbsyxq4ek0cl" path="res://Utility/HitFlashHandler.tscn" id="9_r8kcf"]
 [ext_resource type="PackedScene" uid="uid://bpktjxlghct6o" path="res://Projectile/ProjectileManager.tscn" id="9_w0jcr"]
-[ext_resource type="PackedScene" path="res://Utility/Shootable.tscn" id="10_lnmwd"]
+[ext_resource type="PackedScene" uid="uid://bmwcfasnlsq02" path="res://Utility/Shootable.tscn" id="10_lnmwd"]
 [ext_resource type="Resource" uid="uid://daql7blaot7km" path="res://Projectile/Guns/Minigun.tres" id="10_sllhg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j8os6"]
@@ -39,83 +39,83 @@ shader_parameter/flash_modifier = 0.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o2cho"]
 size = Vector2(196, 384)
 
-[node name="Guillotine-07" type="CharacterBody2D"]
+[node name="Guillotine-07" type="CharacterBody2D" unique_id=523757540]
 motion_mode = 1
 slide_on_ceiling = false
 script = ExtResource("1_2uy8n")
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1016343908]
 shape = SubResource("CircleShape2D_j8os6")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1150518527]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1647183359]
 shape = SubResource("RectangleShape2D_v6sx8")
 debug_color = Color(0.235294, 0.627451, 0.301961, 0.419608)
 
-[node name="RushTimer" type="Timer" parent="."]
+[node name="RushTimer" type="Timer" parent="." unique_id=1828000701]
 one_shot = true
 
-[node name="SlashTimer" type="Timer" parent="."]
+[node name="SlashTimer" type="Timer" parent="." unique_id=783311203]
 
-[node name="ThrustTimer" type="Timer" parent="."]
+[node name="ThrustTimer" type="Timer" parent="." unique_id=53015399]
 
-[node name="ExecutionTimer" type="Timer" parent="."]
+[node name="ExecutionTimer" type="Timer" parent="." unique_id=1414824513]
 
-[node name="GunCooldown" type="Timer" parent="."]
+[node name="GunCooldown" type="Timer" parent="." unique_id=1888442414]
 process_callback = 0
 
-[node name="Destruction" parent="." instance=ExtResource("2_00qgp")]
+[node name="Destruction" parent="." unique_id=1863183364 instance=ExtResource("2_00qgp")]
 process_mode = 3
 Delay = 3.0
 
-[node name="FullBody" type="Node2D" parent="."]
+[node name="FullBody" type="Node2D" parent="." unique_id=913871424]
 
-[node name="Wings" type="Sprite2D" parent="FullBody"]
+[node name="Wings" type="Sprite2D" parent="FullBody" unique_id=408963720]
 material = SubResource("ShaderMaterial_3fh8r")
 texture = ExtResource("4_5julm")
 
-[node name="Body" type="Sprite2D" parent="FullBody"]
+[node name="Body" type="Sprite2D" parent="FullBody" unique_id=1220786648]
 z_index = 2
 material = SubResource("ShaderMaterial_ou25i")
 texture = ExtResource("5_aulbw")
 
-[node name="Head" type="Sprite2D" parent="FullBody"]
+[node name="Head" type="Sprite2D" parent="FullBody" unique_id=1744660644]
 z_index = 3
 material = SubResource("ShaderMaterial_ebtjp")
 texture = ExtResource("6_8bemu")
 
-[node name="Blade" type="Area2D" parent="."]
+[node name="Blade" type="Area2D" parent="." unique_id=2006286018]
 z_index = 1
 position = Vector2(0, 320)
 scale = Vector2(1.2, 1.2)
 collision_layer = 0
 collision_mask = 0
 
-[node name="BladeVisual" type="Sprite2D" parent="Blade"]
+[node name="BladeVisual" type="Sprite2D" parent="Blade" unique_id=584245187]
 rotation = 0.785398
 texture = ExtResource("7_p2rxt")
 
-[node name="BladeCollider" type="CollisionShape2D" parent="Blade"]
+[node name="BladeCollider" type="CollisionShape2D" parent="Blade" unique_id=395438251]
 shape = SubResource("RectangleShape2D_o2cho")
 debug_color = Color(0.921569, 0.247059, 0.337255, 0.419608)
 
-[node name="GunAnchor" type="Node2D" parent="."]
+[node name="GunAnchor" type="Node2D" parent="." unique_id=1043116551]
 z_index = 1
 position = Vector2(0, -64)
 
-[node name="GunVisual" type="Sprite2D" parent="GunAnchor"]
+[node name="GunVisual" type="Sprite2D" parent="GunAnchor" unique_id=2128517418]
 
-[node name="CannonPoint" type="Marker2D" parent="GunAnchor"]
+[node name="CannonPoint" type="Marker2D" parent="GunAnchor" unique_id=1578351453]
 position = Vector2(96, -8)
 
-[node name="PlayerGun" parent="GunAnchor" instance=ExtResource("9_w0jcr")]
+[node name="PlayerGun" parent="GunAnchor" unique_id=474538259 instance=ExtResource("9_w0jcr")]
 GunInfo = ExtResource("10_sllhg")
 
-[node name="FlashHandler" parent="." instance=ExtResource("9_r8kcf")]
+[node name="FlashHandler" parent="." unique_id=1081315608 instance=ExtResource("9_r8kcf")]
 Duration = 0.6
 FlashColor = Color(0.313726, 0, 0, 1)
 
-[node name="ShotDetector" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("10_lnmwd")]
+[node name="ShotDetector" parent="." unique_id=1216018408 node_paths=PackedStringArray("Collider") instance=ExtResource("10_lnmwd")]
 CollisionType = 3
 Collider = NodePath("../Hurtbox")

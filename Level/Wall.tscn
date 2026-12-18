@@ -1,17 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://b8f41ln8a0bfb"]
+[gd_scene format=3 uid="uid://b8f41ln8a0bfb"]
 
-[ext_resource type="Script" path="res://Level/Wall.gd" id="1_knsg6"]
+[ext_resource type="Script" uid="uid://imeyvqcs0s4i" path="res://Level/Wall.gd" id="1_knsg6"]
 [ext_resource type="Texture2D" uid="uid://dmh1vtukdkb4w" path="res://Assets/steel_wall.png" id="2_nielj"]
 [ext_resource type="Texture2D" uid="uid://cylc5upb5yaja" path="res://Assets/steel_beam.png" id="3_3q07j"]
 
-[node name="Wall" type="StaticBody2D"]
+[node name="Wall" type="StaticBody2D" unique_id=697177724]
 script = ExtResource("1_knsg6")
 
-[node name="WallVisual" type="Polygon2D" parent="."]
+[node name="WallVisual" type="Polygon2D" parent="." unique_id=1004485890]
 texture_repeat = 3
 texture = ExtResource("2_nielj")
 
-[node name="WallOutline" type="Line2D" parent="."]
+[node name="WallOutline" type="Line2D" parent="." unique_id=1395162784]
 texture_repeat = 3
 width = 24.0
 texture = ExtResource("3_3q07j")

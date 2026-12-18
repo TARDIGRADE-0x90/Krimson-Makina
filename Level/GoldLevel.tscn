@@ -1,19 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://btp0q11achqih"]
+[gd_scene format=3 uid="uid://btp0q11achqih"]
 
-[ext_resource type="Script" path="res://Level/Level.gd" id="1_qnj0x"]
+[ext_resource type="Script" uid="uid://qv78m5q8an5r" path="res://Level/Level.gd" id="1_qnj0x"]
 [ext_resource type="PackedScene" uid="uid://5jjaogge6n5v" path="res://Level/GoldLevelLayout.tscn" id="2_fmjwa"]
 [ext_resource type="PackedScene" uid="uid://b3uxyo0vddcmg" path="res://Player/PlayerCamera.tscn" id="4_jgjp7"]
 [ext_resource type="PackedScene" uid="uid://btojetc84kpdp" path="res://GUI/PlayerUI.tscn" id="4_nww6f"]
 
-[node name="GoldLevel" type="Node" node_paths=PackedStringArray("PlayerSpawn")]
+[node name="GoldLevel" type="Node" unique_id=361705969 node_paths=PackedStringArray("PlayerSpawn")]
 script = ExtResource("1_qnj0x")
 PlayerSpawn = NodePath("PlayerSpawn")
 
-[node name="GoldLevelLayout" parent="." instance=ExtResource("2_fmjwa")]
+[node name="GoldLevelLayout" parent="." unique_id=160481967 instance=ExtResource("2_fmjwa")]
 
-[node name="PlayerSpawn" type="Marker2D" parent="."]
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=275466204]
 position = Vector2(566, 407)
 
-[node name="PlayerCamera" parent="." instance=ExtResource("4_jgjp7")]
+[node name="PlayerCamera" parent="." unique_id=1276843095 instance=ExtResource("4_jgjp7")]
 
-[node name="PlayerUI" parent="." instance=ExtResource("4_nww6f")]
+[node name="PlayerUI" parent="." unique_id=479044556 instance=ExtResource("4_nww6f")]

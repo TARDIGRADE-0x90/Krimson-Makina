@@ -1,16 +1,16 @@
-[gd_scene load_steps=15 format=3 uid="uid://dgvp5iubtrbcf"]
+[gd_scene format=3 uid="uid://dgvp5iubtrbcf"]
 
 [ext_resource type="Texture2D" uid="uid://bee7xqv8tt05e" path="res://Assets/gemini_gun.png" id="1_fkjum"]
-[ext_resource type="Script" path="res://Enemies/GeminiGunner.gd" id="1_shpcs"]
-[ext_resource type="Shader" path="res://HitFlash.gdshader" id="2_4rrjv"]
+[ext_resource type="Script" uid="uid://drijbyf28e2nu" path="res://Enemies/GeminiGunner.gd" id="1_shpcs"]
+[ext_resource type="Shader" uid="uid://vv3ddf6u7qj5" path="res://HitFlash.gdshader" id="2_4rrjv"]
 [ext_resource type="Texture2D" uid="uid://df4uhw4um4ndd" path="res://Assets/gemini_core.png" id="2_w3oa5"]
 [ext_resource type="PackedScene" uid="uid://cpihldu12wvhc" path="res://Enemies/DeathDelay.tscn" id="3_wytnw"]
 [ext_resource type="PackedScene" uid="uid://gju4oyyv6dta" path="res://Enemies/AggroBound.tscn" id="5_vv74n"]
-[ext_resource type="PackedScene" path="res://Utility/Shootable.tscn" id="6_at56l"]
+[ext_resource type="PackedScene" uid="uid://bmwcfasnlsq02" path="res://Utility/Shootable.tscn" id="6_at56l"]
 [ext_resource type="PackedScene" uid="uid://bpktjxlghct6o" path="res://Projectile/ProjectileManager.tscn" id="6_j41kf"]
-[ext_resource type="PackedScene" path="res://Utility/Meleeable.tscn" id="7_yfax6"]
+[ext_resource type="PackedScene" uid="uid://cmpmxke47b8g6" path="res://Utility/Meleeable.tscn" id="7_yfax6"]
 [ext_resource type="Resource" uid="uid://c6ve7a2hau8a1" path="res://Projectile/Guns/GammaGun.tres" id="8_5hp0q"]
-[ext_resource type="PackedScene" path="res://Utility/HitFlashHandler.tscn" id="8_rfo1l"]
+[ext_resource type="PackedScene" uid="uid://bxbsyxq4ek0cl" path="res://Utility/HitFlashHandler.tscn" id="8_rfo1l"]
 [ext_resource type="PackedScene" uid="uid://dtn83xn0u1hpe" path="res://GUI/UncalibrationUI.tscn" id="9_ckuu5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sit25"]
@@ -22,62 +22,63 @@ shader = ExtResource("2_4rrjv")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_modifier = 0.0
 
-[node name="GeminiGunner" type="CharacterBody2D"]
+[node name="GeminiGunner" type="CharacterBody2D" unique_id=1012551420]
+z_index = 1
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_shpcs")
 MachineTitle = "L2-GEMINI"
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1538481081]
 shape = SubResource("CircleShape2D_sit25")
 
-[node name="FullBody" type="Node2D" parent="."]
+[node name="FullBody" type="Node2D" parent="." unique_id=1516764923]
 material = SubResource("ShaderMaterial_lm3nt")
 
-[node name="TopGun" type="Sprite2D" parent="FullBody"]
+[node name="TopGun" type="Sprite2D" parent="FullBody" unique_id=91860795]
 use_parent_material = true
 position = Vector2(0, -160)
 texture = ExtResource("1_fkjum")
 
-[node name="BottomGun" type="Sprite2D" parent="FullBody"]
+[node name="BottomGun" type="Sprite2D" parent="FullBody" unique_id=394616843]
 use_parent_material = true
 position = Vector2(0, 160)
 rotation = 3.14159
 texture = ExtResource("1_fkjum")
 
-[node name="Core" type="Sprite2D" parent="FullBody"]
+[node name="Core" type="Sprite2D" parent="FullBody" unique_id=2058464933]
 use_parent_material = true
 texture = ExtResource("2_w3oa5")
 
-[node name="MuzzleTop" type="Marker2D" parent="FullBody"]
+[node name="MuzzleTop" type="Marker2D" parent="FullBody" unique_id=851678605]
 position = Vector2(0, -128)
 rotation = -3.14159
 
-[node name="MuzzleBottom" type="Marker2D" parent="FullBody"]
+[node name="MuzzleBottom" type="Marker2D" parent="FullBody" unique_id=97750064]
 position = Vector2(0, 128)
 
-[node name="AggroBound" parent="." instance=ExtResource("5_vv74n")]
+[node name="AggroBound" parent="." unique_id=387139980 instance=ExtResource("5_vv74n")]
 AggroWidth = 3600
 AggroHeight = 3600
 
-[node name="DeathDelay" parent="." instance=ExtResource("3_wytnw")]
+[node name="DeathDelay" parent="." unique_id=1031644992 instance=ExtResource("3_wytnw")]
 Delay = 3.0
 
-[node name="Firerate" type="Timer" parent="."]
+[node name="Firerate" type="Timer" parent="." unique_id=771136471]
 
-[node name="GammaGun" parent="." instance=ExtResource("6_j41kf")]
+[node name="GammaGun" parent="." unique_id=1287870942 instance=ExtResource("6_j41kf")]
 GunInfo = ExtResource("8_5hp0q")
 
-[node name="Shootable" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("6_at56l")]
+[node name="Shootable" parent="." unique_id=879616272 node_paths=PackedStringArray("Collider") instance=ExtResource("6_at56l")]
 CollisionType = 2
 Collider = NodePath("..")
 
-[node name="Meleeable" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("7_yfax6")]
+[node name="Meleeable" parent="." unique_id=1975547607 node_paths=PackedStringArray("Collider") instance=ExtResource("7_yfax6")]
 Collider = NodePath("..")
 
-[node name="HitFlashHandler" parent="." instance=ExtResource("8_rfo1l")]
+[node name="HitFlashHandler" parent="." unique_id=714441816 instance=ExtResource("8_rfo1l")]
 Duration = 0.25
 
-[node name="UncalibrationUI" parent="." node_paths=PackedStringArray("Body") instance=ExtResource("9_ckuu5")]
+[node name="UncalibrationUI" parent="." unique_id=170004714 node_paths=PackedStringArray("Body") instance=ExtResource("9_ckuu5")]
 BoxSize = 512
 Body = NodePath("..")

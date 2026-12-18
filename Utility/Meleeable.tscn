@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cmpmxke47b8g6"]
 
-[ext_resource type="Script" path="res://Utility/Meleeable.gd" id="1_df7qf"]
+[ext_resource type="Script" uid="uid://dfkx8tsya2r70" path="res://Utility/Meleeable.gd" id="1_df7qf"]
 
-[node name="Meleeable" type="Node"]
+[node name="Meleeable" type="Node" unique_id=1694557948]
 script = ExtResource("1_df7qf")

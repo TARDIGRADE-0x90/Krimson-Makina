@@ -1,20 +1,20 @@
-[gd_scene load_steps=4 format=3 uid="uid://boi80pwdtsbwl"]
+[gd_scene format=3 uid="uid://boi80pwdtsbwl"]
 
-[ext_resource type="Script" path="res://Projectile/DroppedGun.gd" id="1_vjqgm"]
+[ext_resource type="Script" uid="uid://1opj6oeswg5t" path="res://Projectile/DroppedGun.gd" id="1_vjqgm"]
 [ext_resource type="FontVariation" uid="uid://dh7gj3mitjm5e" path="res://Assets/Font-Precison_II.tres" id="2_8rauw"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ycxgu"]
 font = ExtResource("2_8rauw")
 font_size = 48
 
-[node name="DroppedGun" type="Node2D" node_paths=PackedStringArray("Visual", "HoverLabel")]
+[node name="DroppedGun" type="Node2D" unique_id=2084261149 node_paths=PackedStringArray("Visual", "HoverLabel")]
 script = ExtResource("1_vjqgm")
 Visual = NodePath("Visual")
 HoverLabel = NodePath("Label")
 
-[node name="Visual" type="Sprite2D" parent="."]
+[node name="Visual" type="Sprite2D" parent="." unique_id=1405570065]
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=678424291]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

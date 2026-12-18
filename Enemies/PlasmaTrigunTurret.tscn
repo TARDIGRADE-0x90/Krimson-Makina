@@ -1,16 +1,16 @@
-[gd_scene load_steps=16 format=3 uid="uid://cpbfnumyppfm7"]
+[gd_scene format=3 uid="uid://cpbfnumyppfm7"]
 
-[ext_resource type="Script" path="res://Enemies/PlasmaTrigunTurret.gd" id="1_f3274"]
+[ext_resource type="Script" uid="uid://bfymao1hodmu7" path="res://Enemies/PlasmaTrigunTurret.gd" id="1_f3274"]
 [ext_resource type="PackedScene" uid="uid://cpihldu12wvhc" path="res://Enemies/DeathDelay.tscn" id="2_b2r0b"]
 [ext_resource type="PackedScene" uid="uid://0wu02j7iqkpw" path="res://Enemies/AggroCast.tscn" id="2_nkiup"]
-[ext_resource type="Shader" path="res://HitFlash.gdshader" id="3_0a7qk"]
+[ext_resource type="Shader" uid="uid://vv3ddf6u7qj5" path="res://HitFlash.gdshader" id="3_0a7qk"]
 [ext_resource type="Texture2D" uid="uid://dq1utibhjvpsr" path="res://Assets/turret_base.png" id="4_g2bmg"]
 [ext_resource type="Texture2D" uid="uid://menr1trsc80q" path="res://Assets/plasma_shotgun_gun.png" id="5_0om4f"]
 [ext_resource type="PackedScene" uid="uid://bpktjxlghct6o" path="res://Projectile/ProjectileManager.tscn" id="6_hb6ao"]
-[ext_resource type="PackedScene" path="res://Utility/Shootable.tscn" id="8_iq04c"]
+[ext_resource type="PackedScene" uid="uid://bmwcfasnlsq02" path="res://Utility/Shootable.tscn" id="8_iq04c"]
 [ext_resource type="Resource" uid="uid://bi0os3gplg078" path="res://Projectile/Guns/PlasmaGun.tres" id="8_u04wr"]
-[ext_resource type="PackedScene" path="res://Utility/Meleeable.tscn" id="9_nprw4"]
-[ext_resource type="PackedScene" path="res://Utility/HitFlashHandler.tscn" id="10_iirp3"]
+[ext_resource type="PackedScene" uid="uid://cmpmxke47b8g6" path="res://Utility/Meleeable.tscn" id="9_nprw4"]
+[ext_resource type="PackedScene" uid="uid://bxbsyxq4ek0cl" path="res://Utility/HitFlashHandler.tscn" id="10_iirp3"]
 [ext_resource type="PackedScene" uid="uid://dtn83xn0u1hpe" path="res://GUI/UncalibrationUI.tscn" id="13_mkxnj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn2xq"]
@@ -28,57 +28,58 @@ shader = ExtResource("3_0a7qk")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_modifier = 0.0
 
-[node name="PlasmaTrigunTurret" type="StaticBody2D"]
+[node name="PlasmaTrigunTurret" type="StaticBody2D" unique_id=977429623]
+z_index = 1
 script = ExtResource("1_f3274")
 MachineTitle = "F3-HYDRA"
 
-[node name="AggroCast" parent="." instance=ExtResource("2_nkiup")]
+[node name="AggroCast" parent="." unique_id=388277515 instance=ExtResource("2_nkiup")]
 CastMagnitude = 3200.0
 TickCap = 60
 IntervalRange = Vector2i(4, 16)
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=154842200]
 shape = SubResource("RectangleShape2D_nn2xq")
 
-[node name="Destruction" parent="." instance=ExtResource("2_b2r0b")]
+[node name="Destruction" parent="." unique_id=704191194 instance=ExtResource("2_b2r0b")]
 Delay = 3.0
 
-[node name="Firerate" type="Timer" parent="."]
+[node name="Firerate" type="Timer" parent="." unique_id=801663397]
 
-[node name="FullBody" type="Node2D" parent="."]
+[node name="FullBody" type="Node2D" parent="." unique_id=2146893110]
 
-[node name="Base" type="Sprite2D" parent="FullBody"]
+[node name="Base" type="Sprite2D" parent="FullBody" unique_id=2003287491]
 material = SubResource("ShaderMaterial_cnsbk")
 texture = ExtResource("4_g2bmg")
 
-[node name="Guns" type="Sprite2D" parent="FullBody"]
+[node name="Guns" type="Sprite2D" parent="FullBody" unique_id=196866578]
 material = SubResource("ShaderMaterial_s5go2")
 texture = ExtResource("5_0om4f")
 
-[node name="Cannon1" type="Marker2D" parent="FullBody/Guns"]
+[node name="Cannon1" type="Marker2D" parent="FullBody/Guns" unique_id=1249880185]
 position = Vector2(96, -96)
 rotation = -0.261799
 
-[node name="Cannon2" type="Marker2D" parent="FullBody/Guns"]
+[node name="Cannon2" type="Marker2D" parent="FullBody/Guns" unique_id=1157018438]
 position = Vector2(112, 0)
 
-[node name="Cannon3" type="Marker2D" parent="FullBody/Guns"]
+[node name="Cannon3" type="Marker2D" parent="FullBody/Guns" unique_id=1914821430]
 position = Vector2(96, 96)
 rotation = 0.261799
 
-[node name="PlasmaGun" parent="." instance=ExtResource("6_hb6ao")]
+[node name="PlasmaGun" parent="." unique_id=1624902958 instance=ExtResource("6_hb6ao")]
 GunInfo = ExtResource("8_u04wr")
 
-[node name="Shootable" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("8_iq04c")]
+[node name="Shootable" parent="." unique_id=1711606112 node_paths=PackedStringArray("Collider") instance=ExtResource("8_iq04c")]
 CollisionType = 2
 Collider = NodePath("..")
 
-[node name="Meleeable" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("9_nprw4")]
+[node name="Meleeable" parent="." unique_id=260071314 node_paths=PackedStringArray("Collider") instance=ExtResource("9_nprw4")]
 Collider = NodePath("..")
 
-[node name="FlashHandler" parent="." instance=ExtResource("10_iirp3")]
+[node name="FlashHandler" parent="." unique_id=2053286392 instance=ExtResource("10_iirp3")]
 Duration = 0.25
 
-[node name="UncalibrationUI" parent="." node_paths=PackedStringArray("Body") instance=ExtResource("13_mkxnj")]
+[node name="UncalibrationUI" parent="." unique_id=2083427502 node_paths=PackedStringArray("Body") instance=ExtResource("13_mkxnj")]
 BoxSize = 512
 Body = NodePath("..")

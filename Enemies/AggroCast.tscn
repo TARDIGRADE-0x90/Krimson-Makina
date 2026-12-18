@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://0wu02j7iqkpw"]
+[gd_scene format=3 uid="uid://0wu02j7iqkpw"]
 
-[ext_resource type="Script" path="res://Enemies/AggroCast.gd" id="1_x1oib"]
+[ext_resource type="Script" uid="uid://bqb5ycskaidrp" path="res://Enemies/AggroCast.gd" id="1_x1oib"]
 
-[node name="AggroCast" type="RayCast2D"]
+[node name="AggroCast" type="RayCast2D" unique_id=1483245565]
 script = ExtResource("1_x1oib")

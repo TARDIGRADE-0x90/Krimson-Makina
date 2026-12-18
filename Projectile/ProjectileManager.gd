@@ -28,7 +28,6 @@ const OFFSET_MAX: float = 500.0
 var _ShotData: ProjectileData = ProjectileData.new() #copies to prevent overwriting source data
 var _GunData: GunData = GunData.new()
 
-var current_shot: Projectile
 var shot_pool: Array[Projectile]
 var pool_index: int = 0
 
@@ -45,6 +44,7 @@ func _ready() -> void:
 
 func override_data(new_data: GunData) -> void:
 	shot_pool.clear()
+	pool_index = 0;
 	_GunData = GunData.new()
 	_GunData.copy_data(new_data)
 	initialize_projectiles()
@@ -88,12 +88,11 @@ func fire(start: Vector2, angle: float, dmg_mod: float = 1.0, crit_mod: float = 
 			multifire_parallel(start, angle, _GunData.Shots, _GunData.Offset, dmg_mod, crit_mod)
 
 func fire_single(start: Vector2, angle: float, dmg_mod: float = 1.0, crit_mod: float = 0.0) -> void:
-	current_shot = shot_pool[pool_index]
 	
-	if not current_shot.active:
-		current_shot.global_position = start
-		current_shot.set_rotation(angle)
-		current_shot.trigger(Vector2.from_angle(angle) * _GunData.ShotData.Speed, dmg_mod, crit_mod)
+	if not shot_pool[pool_index].active:
+		shot_pool[pool_index].global_position = start
+		shot_pool[pool_index].set_rotation(angle)
+		shot_pool[pool_index].trigger(Vector2.from_angle(angle) * _GunData.ShotData.Speed, dmg_mod, crit_mod)
 		pool_index = (pool_index + 1) % shot_pool.size()
 
 func multifire_radial(start: Vector2, angle: float, shots: int, spread: float,  dmg_mod: float = 1.0, crit_mod: float = 0.0) -> void:
@@ -107,13 +106,12 @@ func multifire_radial(start: Vector2, angle: float, shots: int, spread: float,  
 		if (pool_index + i) >= shot_pool.size():
 			pool_index = 0 # NOTE - ERROR POTENTIAL HERE, ENSURE THAT SHOTS IS WITHIN THE POOL SIZE
 		
-		current_shot = shot_pool[pool_index]
 		deviation = ( ( float(organized_shots[i] + even_offset) * PI  / float(shots)) ) * spread
 		
-		if not current_shot.active:
-			current_shot.global_position = start
-			current_shot.set_rotation(angle + deviation)
-			current_shot.trigger( Vector2.from_angle(angle + deviation) * _GunData.ShotData.Speed, dmg_mod, crit_mod)
+		if not shot_pool[pool_index].active:
+			shot_pool[pool_index].global_position = start
+			shot_pool[pool_index].set_rotation(angle + deviation)
+			shot_pool[pool_index].trigger( Vector2.from_angle(angle + deviation) * _GunData.ShotData.Speed, dmg_mod, crit_mod)
 			pool_index = (pool_index + 1) % shot_pool.size()
 
 func multifire_parallel(start: Vector2, angle: float, shots: int, bullet_offset: float,  dmg_mod: float = 1.0, crit_mod: float = 0.0) -> void:
@@ -126,12 +124,10 @@ func multifire_parallel(start: Vector2, angle: float, shots: int, bullet_offset:
 		if (pool_index + i) >= shot_pool.size():
 			pool_index = 0 # NOTE - ERROR POTENTIAL HERE, ENSURE THAT SHOTS IS WITHIN THE POOL SIZE
 		
-		current_shot = shot_pool[pool_index]
-		
-		if not current_shot.active:
-			current_shot.global_position = start + (Vector2.from_angle((angle - PI * 0.5)) * bullet_offset * (i + even_offset))
-			current_shot.set_rotation(angle)
-			current_shot.trigger(Vector2.from_angle(angle) * _GunData.ShotData.Speed, dmg_mod, crit_mod)
+		if not shot_pool[pool_index].active:
+			shot_pool[pool_index].global_position = start + (Vector2.from_angle((angle - PI * 0.5)) * bullet_offset * (i + even_offset))
+			shot_pool[pool_index].set_rotation(angle)
+			shot_pool[pool_index].trigger(Vector2.from_angle(angle) * _GunData.ShotData.Speed, dmg_mod, crit_mod)
 			pool_index = (pool_index + 1) % shot_pool.size()
 
 func get_gun() -> GunData:

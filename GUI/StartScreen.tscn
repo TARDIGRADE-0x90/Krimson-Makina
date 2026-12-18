@@ -1,6 +1,6 @@
-[gd_scene load_steps=19 format=3 uid="uid://c5s05gik05p3j"]
+[gd_scene format=3 uid="uid://c5s05gik05p3j"]
 
-[ext_resource type="Script" path="res://GUI/StartScreen.gd" id="1_0kti6"]
+[ext_resource type="Script" uid="uid://crvtorvurfeg6" path="res://GUI/StartScreen.gd" id="1_0kti6"]
 [ext_resource type="Texture2D" uid="uid://djvuiok6fs3ux" path="res://Assets/start_screen.png" id="1_vy43a"]
 [ext_resource type="FontVariation" uid="uid://cy1srnumm2skd" path="res://Assets/Font-Precison.tres" id="2_1t8dm"]
 [ext_resource type="FontVariation" uid="uid://dh7gj3mitjm5e" path="res://Assets/Font-Precison_II.tres" id="3_5f036"]
@@ -72,7 +72,7 @@ font_size = 24
 shadow_size = 8
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="StartScreen" type="Control"]
+[node name="StartScreen" type="Control" unique_id=2064017994]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,13 +81,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0kti6")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1136424615]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_vy43a")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1182173556]
 modulate = Color(1, 0.203922, 0.227451, 1)
 layout_mode = 1
 anchors_preset = 2
@@ -97,37 +97,37 @@ offset_top = -728.0
 offset_right = 1442.0
 grow_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1167926616]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_override_constants/separation = -20
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1842030956]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "This game is a"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="MarginContainer/VBoxContainer/Label" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="MarginContainer/VBoxContainer/Label" unique_id=424084629 instance=ExtResource("4_t315q")]
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1767736716]
 custom_minimum_size = Vector2(32, 128)
 layout_mode = 2
 texture = ExtResource("4_vq7yr")
 expand_mode = 3
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1398530607]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "submission"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="MarginContainer/VBoxContainer/Label2" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="MarginContainer/VBoxContainer/Label2" unique_id=1571835343 instance=ExtResource("4_t315q")]
 
-[node name="MenuButtonMargin" type="MarginContainer" parent="."]
+[node name="MenuButtonMargin" type="MarginContainer" parent="." unique_id=909113219]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -139,12 +139,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 400
 theme_override_constants/margin_top = 162
 
-[node name="MenuButtons" type="VBoxContainer" parent="MenuButtonMargin"]
+[node name="MenuButtons" type="VBoxContainer" parent="MenuButtonMargin" unique_id=16014551]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 32
 
-[node name="StartButton" type="Button" parent="MenuButtonMargin/MenuButtons"]
+[node name="StartButton" type="Button" parent="MenuButtonMargin/MenuButtons" unique_id=844418089]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 0, 0.254902, 1)
@@ -153,9 +153,9 @@ theme_override_fonts/font = ExtResource("3_5f036")
 theme_override_font_sizes/font_size = 24
 text = "START"
 
-[node name="FontExportOverride" parent="MenuButtonMargin/MenuButtons/StartButton" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="MenuButtonMargin/MenuButtons/StartButton" unique_id=490042892 instance=ExtResource("4_t315q")]
 
-[node name="GuideButton" type="Button" parent="MenuButtonMargin/MenuButtons"]
+[node name="GuideButton" type="Button" parent="MenuButtonMargin/MenuButtons" unique_id=1125821768]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0.254902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0.992157, 0.772549)
@@ -163,9 +163,9 @@ theme_override_fonts/font = ExtResource("3_5f036")
 theme_override_font_sizes/font_size = 24
 text = "GUIDE"
 
-[node name="FontExportOverride" parent="MenuButtonMargin/MenuButtons/GuideButton" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="MenuButtonMargin/MenuButtons/GuideButton" unique_id=96932906 instance=ExtResource("4_t315q")]
 
-[node name="ExitButton" type="Button" parent="MenuButtonMargin/MenuButtons"]
+[node name="ExitButton" type="Button" parent="MenuButtonMargin/MenuButtons" unique_id=188298315]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0.254902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0.992157, 0.772549)
@@ -173,9 +173,9 @@ theme_override_fonts/font = ExtResource("3_5f036")
 theme_override_font_sizes/font_size = 24
 text = "EXIT"
 
-[node name="FontExportOverride" parent="MenuButtonMargin/MenuButtons/ExitButton" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="MenuButtonMargin/MenuButtons/ExitButton" unique_id=1264334884 instance=ExtResource("4_t315q")]
 
-[node name="DemoUI" type="Control" parent="."]
+[node name="DemoUI" type="Control" parent="." unique_id=729384309]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,7 +183,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DemoBG" type="Control" parent="DemoUI"]
+[node name="DemoBG" type="Control" parent="DemoUI" unique_id=262794545]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -193,56 +193,54 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BG" type="Sprite2D" parent="DemoUI/DemoBG"]
+[node name="BG" type="Sprite2D" parent="DemoUI/DemoBG" unique_id=183135226]
 modulate = Color(0.443137, 0.384314, 0.396078, 1)
 texture = ExtResource("4_ri4rm")
 
-[node name="OpticalIndicator" type="Control" parent="DemoUI"]
+[node name="OpticalIndicator" type="Control" parent="DemoUI" unique_id=1066965512]
 modulate = Color(1, 1, 1, 0.337255)
-layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="DemoUI/OpticalIndicator"]
+[node name="MarginContainer" type="MarginContainer" parent="DemoUI/OpticalIndicator" unique_id=480397095]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DemoUI/OpticalIndicator/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="DemoUI/OpticalIndicator/MarginContainer" unique_id=1140386878]
 layout_mode = 2
 
-[node name="OpticalLabel" type="Label" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer"]
+[node name="OpticalLabel" type="Label" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer" unique_id=1877797813]
 layout_mode = 2
 text = "ENGAGING
 "
 label_settings = SubResource("LabelSettings_sxftd")
 vertical_alignment = 2
 
-[node name="EnemyLabel" type="Label" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer"]
+[node name="EnemyLabel" type="Label" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer" unique_id=1259697901]
 layout_mode = 2
 text = "ENEMY TITLE :: ENEMY_HEALTH"
 label_settings = SubResource("LabelSettings_njtv4")
 vertical_alignment = 2
 
-[node name="EnemyHealthBar" type="ColorRect" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer"]
-clip_contents = true
+[node name="EnemyHealthBar" type="ColorRect" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer" unique_id=1170236455]
 custom_minimum_size = Vector2(0, 12)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 0
 color = Color(0.764706, 0.713726, 0.662745, 0.65098)
 
-[node name="DestructionLabel" type="Label" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer"]
+[node name="DestructionLabel" type="Label" parent="DemoUI/OpticalIndicator/MarginContainer/VBoxContainer" unique_id=85562927]
 layout_mode = 2
 text = "TARGET DESTROYED"
 label_settings = SubResource("LabelSettings_2iwf6")
 
-[node name="CoreHeatPanel" type="Control" parent="DemoUI"]
+[node name="CoreHeatPanel" type="Control" parent="DemoUI" unique_id=1662658178]
 modulate = Color(1, 1, 1, 0.572549)
-layout_mode = 3
 anchors_preset = 0
 offset_left = 1240.0
 offset_top = 680.0
@@ -252,7 +250,7 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="DemoUI/CoreHeatPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="DemoUI/CoreHeatPanel" unique_id=1862444683]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -266,23 +264,23 @@ grow_vertical = 0
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 24
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DemoUI/CoreHeatPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="DemoUI/CoreHeatPanel/MarginContainer" unique_id=831268513]
 layout_mode = 2
 
-[node name="CoreHeatHeader" type="Label" parent="DemoUI/CoreHeatPanel/MarginContainer/VBoxContainer"]
+[node name="CoreHeatHeader" type="Label" parent="DemoUI/CoreHeatPanel/MarginContainer/VBoxContainer" unique_id=740371850]
 layout_mode = 2
 text = "GUILLOTINE-07 TEMPERATURE:
 "
 label_settings = SubResource("LabelSettings_cykny")
 horizontal_alignment = 2
 
-[node name="CoreHeat" type="Label" parent="DemoUI/CoreHeatPanel/MarginContainer/VBoxContainer"]
+[node name="CoreHeat" type="Label" parent="DemoUI/CoreHeatPanel/MarginContainer/VBoxContainer" unique_id=1125420480]
 layout_mode = 2
 text = "200° C FROM PEAK"
 label_settings = SubResource("LabelSettings_44tq3")
 horizontal_alignment = 2
 
-[node name="CoreHeatBar" type="ColorRect" parent="DemoUI/CoreHeatPanel"]
+[node name="CoreHeatBar" type="ColorRect" parent="DemoUI/CoreHeatPanel" unique_id=841238378]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 1
 anchors_preset = 3
@@ -299,7 +297,7 @@ grow_vertical = 0
 rotation = 3.14159
 color = Color(1, 0.717647, 0.611765, 0.580392)
 
-[node name="AuxiliaryHeatPanel" type="Control" parent="DemoUI"]
+[node name="AuxiliaryHeatPanel" type="Control" parent="DemoUI" unique_id=876806157]
 modulate = Color(1, 1, 1, 0.278431)
 layout_mode = 1
 anchors_preset = 15
@@ -309,9 +307,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AuxiliaryHeatBar" type="ColorRect" parent="DemoUI/AuxiliaryHeatPanel"]
+[node name="AuxiliaryHeatBar" type="ColorRect" parent="DemoUI/AuxiliaryHeatPanel" unique_id=692410544]
 custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
+layout_mode = 0
 offset_left = 144.0
 offset_top = 420.0
 offset_right = 176.0
@@ -322,7 +320,7 @@ pivot_offset = Vector2(16, 90)
 size_flags_horizontal = 4
 color = Color(1, 0.603922, 0.486275, 0.419608)
 
-[node name="AuxiliaryHeatVisual" type="MarginContainer" parent="DemoUI/AuxiliaryHeatPanel"]
+[node name="AuxiliaryHeatVisual" type="MarginContainer" parent="DemoUI/AuxiliaryHeatPanel" unique_id=432750918]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -335,13 +333,13 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 120
 
-[node name="AuxiliaryHeatLimit" type="ColorRect" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual"]
+[node name="AuxiliaryHeatLimit" type="ColorRect" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual" unique_id=1149912570]
 custom_minimum_size = Vector2(64, 4)
 layout_mode = 2
 size_flags_vertical = 0
 color = Color(1, 1, 1, 0.784314)
 
-[node name="OverheatWarning" type="Label" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit"]
+[node name="OverheatWarning" type="Label" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit" unique_id=926537992]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -356,7 +354,7 @@ label_settings = SubResource("LabelSettings_ypl3v")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AuxiliaryMaxHeat" type="Label" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit"]
+[node name="AuxiliaryMaxHeat" type="Label" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit" unique_id=711034840]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -373,13 +371,13 @@ label_settings = SubResource("LabelSettings_vie6i")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AuxiliaryHeatBase" type="ColorRect" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual"]
+[node name="AuxiliaryHeatBase" type="ColorRect" parent="DemoUI/AuxiliaryHeatPanel/AuxiliaryHeatVisual" unique_id=1496107803]
 custom_minimum_size = Vector2(64, 4)
 layout_mode = 2
 size_flags_vertical = 8
 color = Color(1, 1, 1, 0.784314)
 
-[node name="MarginContainer" type="MarginContainer" parent="DemoUI/AuxiliaryHeatPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="DemoUI/AuxiliaryHeatPanel" unique_id=436087735]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -391,22 +389,22 @@ theme_override_constants/margin_left = 48
 theme_override_constants/margin_top = 480
 theme_override_constants/margin_right = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DemoUI/AuxiliaryHeatPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="DemoUI/AuxiliaryHeatPanel/MarginContainer" unique_id=1454218343]
 layout_mode = 2
 
-[node name="AuxiliaryHeatHeader" type="Label" parent="DemoUI/AuxiliaryHeatPanel/MarginContainer/VBoxContainer"]
+[node name="AuxiliaryHeatHeader" type="Label" parent="DemoUI/AuxiliaryHeatPanel/MarginContainer/VBoxContainer" unique_id=898577534]
 layout_mode = 2
 text = "AUXILIARY HEAT"
 label_settings = SubResource("LabelSettings_33io1")
 horizontal_alignment = 1
 
-[node name="AuxiliaryHeat" type="Label" parent="DemoUI/AuxiliaryHeatPanel/MarginContainer/VBoxContainer"]
+[node name="AuxiliaryHeat" type="Label" parent="DemoUI/AuxiliaryHeatPanel/MarginContainer/VBoxContainer" unique_id=51415050]
 layout_mode = 2
 text = "150.00° C"
 label_settings = SubResource("LabelSettings_ns4xl")
 horizontal_alignment = 1
 
-[node name="CriticalPanel" type="Control" parent="DemoUI"]
+[node name="CriticalPanel" type="Control" parent="DemoUI" unique_id=1899442557]
 modulate = Color(1, 1, 1, 0.662745)
 layout_mode = 1
 anchors_preset = 5
@@ -417,7 +415,7 @@ offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="DemoUI/CriticalPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="DemoUI/CriticalPanel" unique_id=1713944311]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -428,7 +426,7 @@ offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_constants/margin_top = 20
 
-[node name="CriticalLabel" type="Label" parent="DemoUI/CriticalPanel/MarginContainer"]
+[node name="CriticalLabel" type="Label" parent="DemoUI/CriticalPanel/MarginContainer" unique_id=380724417]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -436,7 +434,7 @@ text = "CRITICAL  STRIKE"
 label_settings = SubResource("LabelSettings_4dptd")
 horizontal_alignment = 1
 
-[node name="Tutorial" type="Control" parent="DemoUI"]
+[node name="Tutorial" type="Control" parent="DemoUI" unique_id=949925196]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -444,7 +442,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="InputsContainer" type="MarginContainer" parent="DemoUI/Tutorial"]
+[node name="InputsContainer" type="MarginContainer" parent="DemoUI/Tutorial" unique_id=1366796903]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -459,77 +457,77 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/margin_right = 80
 
-[node name="Inputs" type="VBoxContainer" parent="DemoUI/Tutorial/InputsContainer"]
+[node name="Inputs" type="VBoxContainer" parent="DemoUI/Tutorial/InputsContainer" unique_id=1338505048]
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="Header" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Header" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=818685714]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_oj540")
 theme_override_font_sizes/font_size = 12
 text = "CONTROLS"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Header" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Header" unique_id=792994379 instance=ExtResource("4_t315q")]
 
-[node name="Move" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Move" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=1557263313]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Move: WASD"
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Move" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Move" unique_id=1240822704 instance=ExtResource("4_t315q")]
 
-[node name="Melee" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Melee" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=232331130]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Melee: LMB"
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Melee" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Melee" unique_id=975158488 instance=ExtResource("4_t315q")]
 
-[node name="Fire" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Fire" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=22123097]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Fire: RMB"
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Fire" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Fire" unique_id=657863071 instance=ExtResource("4_t315q")]
 
-[node name="Focus" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Focus" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=156319845]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Focus: Shift
 "
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Focus" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Focus" unique_id=1982365317 instance=ExtResource("4_t315q")]
 
-[node name="Rush" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Rush" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=1022914795]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Rush: Space"
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Rush" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Rush" unique_id=1944628307 instance=ExtResource("4_t315q")]
 
-[node name="Execute" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="Execute" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=1332854986]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Execute: F"
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Execute" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/Execute" unique_id=1793134177 instance=ExtResource("4_t315q")]
 
-[node name="PickUp" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs"]
+[node name="PickUp" type="Label" parent="DemoUI/Tutorial/InputsContainer/Inputs" unique_id=1098258973]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1t8dm")
 theme_override_font_sizes/font_size = 18
 text = "Pick Up: Q"
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/PickUp" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/InputsContainer/Inputs/PickUp" unique_id=1327648747 instance=ExtResource("4_t315q")]
 
-[node name="Overview" type="Label" parent="DemoUI/Tutorial"]
+[node name="Overview" type="Label" parent="DemoUI/Tutorial" unique_id=1463545059]
 layout_mode = 0
 offset_left = 769.0
 offset_top = 421.0
@@ -546,9 +544,9 @@ You must weave through projectiles
 and wrestle the flow of combat."
 horizontal_alignment = 2
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/Overview" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/Overview" unique_id=1578964082 instance=ExtResource("4_t315q")]
 
-[node name="CritGude" type="Label" parent="DemoUI/Tutorial"]
+[node name="CritGude" type="Label" parent="DemoUI/Tutorial" unique_id=938493510]
 layout_mode = 0
 offset_left = 460.0
 offset_top = 60.0
@@ -564,9 +562,9 @@ Executions restore half of core heat and all of auxiliary heat."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/CritGude" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/CritGude" unique_id=464566701 instance=ExtResource("4_t315q")]
 
-[node name="HeatGuide" type="Label" parent="DemoUI/Tutorial"]
+[node name="HeatGuide" type="Label" parent="DemoUI/Tutorial" unique_id=532189687]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 459.0
@@ -582,9 +580,9 @@ text = "Firing, rushing, and taking damage all raise auxiliary heat. When it exc
 While focused, the auxiliary cool rate is lowered."
 autowrap_mode = 2
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/HeatGuide" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/HeatGuide" unique_id=1402515522 instance=ExtResource("4_t315q")]
 
-[node name="AimGuide" type="Label" parent="DemoUI/Tutorial"]
+[node name="AimGuide" type="Label" parent="DemoUI/Tutorial" unique_id=754699367]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 211.0
@@ -599,9 +597,9 @@ text = "Focusing looks forward, aims the gun, reduces spread, and allows the bla
 Movement is slowed."
 autowrap_mode = 2
 
-[node name="FontExportOverride" parent="DemoUI/Tutorial/AimGuide" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/Tutorial/AimGuide" unique_id=884136841 instance=ExtResource("4_t315q")]
 
-[node name="ReturnButton" type="Button" parent="DemoUI"]
+[node name="ReturnButton" type="Button" parent="DemoUI" unique_id=1416409481]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -617,4 +615,4 @@ theme_override_fonts/font = ExtResource("3_5f036")
 theme_override_font_sizes/font_size = 28
 text = "RETURN"
 
-[node name="FontExportOverride" parent="DemoUI/ReturnButton" instance=ExtResource("4_t315q")]
+[node name="FontExportOverride" parent="DemoUI/ReturnButton" unique_id=1059584930 instance=ExtResource("4_t315q")]

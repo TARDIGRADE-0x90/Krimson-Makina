@@ -6,7 +6,7 @@ var next_scene: Variant
 var game_state: int = -1
 
 func _init() -> void:
-	Global.export_type = Global.EXPORT_TYPES.WEB
+	Global.export_type = Global.EXPORT_TYPES.WINDOWS
 
 func _ready() -> void:
 	Events.game_state_changed.connect(change_game_state)
@@ -16,6 +16,8 @@ func change_game_state(state: int) -> void:
 	get_tree().paused = true
 	
 	game_state = state
+	Global.current_game_state = game_state
+	
 	match game_state:
 		Global.GAME_STATES.GAME_LOOP:
 			match Global.level_index:
@@ -66,6 +68,7 @@ func load_scene(path: String, hide_tree: bool = false) -> void:
 
 func flush_current_tree(root: Variant, preserve_player: bool = false) -> void:
 	for game_scene in root.get_children():
+		print("another scene cleared")
 		game_scene.queue_free()
 
 func hide_current_tree(root: Variant) -> void:

@@ -1,15 +1,15 @@
-[gd_scene load_steps=16 format=3 uid="uid://bd402lrwxwgvg"]
+[gd_scene format=3 uid="uid://bd402lrwxwgvg"]
 
 [ext_resource type="PackedScene" uid="uid://cpihldu12wvhc" path="res://Enemies/DeathDelay.tscn" id="1_4oqvl"]
-[ext_resource type="Script" path="res://Enemies/QuadChaingunTurret.gd" id="1_td80g"]
+[ext_resource type="Script" uid="uid://b155ggsbdllj1" path="res://Enemies/QuadChaingunTurret.gd" id="1_td80g"]
 [ext_resource type="PackedScene" uid="uid://bpktjxlghct6o" path="res://Projectile/ProjectileManager.tscn" id="2_2dyvq"]
 [ext_resource type="PackedScene" uid="uid://0wu02j7iqkpw" path="res://Enemies/AggroCast.tscn" id="2_yau36"]
-[ext_resource type="Shader" path="res://HitFlash.gdshader" id="3_xdhbu"]
-[ext_resource type="PackedScene" path="res://Utility/Shootable.tscn" id="4_a77yq"]
+[ext_resource type="Shader" uid="uid://vv3ddf6u7qj5" path="res://HitFlash.gdshader" id="3_xdhbu"]
+[ext_resource type="PackedScene" uid="uid://bmwcfasnlsq02" path="res://Utility/Shootable.tscn" id="4_a77yq"]
 [ext_resource type="Texture2D" uid="uid://bavt1mgbgwe3e" path="res://Assets/quadchain_turret_base.png" id="4_lel7y"]
 [ext_resource type="Texture2D" uid="uid://cmsvcymkl1kg7" path="res://Assets/quadchain_gun.png" id="5_03o35"]
-[ext_resource type="PackedScene" path="res://Utility/Meleeable.tscn" id="5_tosjs"]
-[ext_resource type="PackedScene" path="res://Utility/HitFlashHandler.tscn" id="6_j6a3e"]
+[ext_resource type="PackedScene" uid="uid://cmpmxke47b8g6" path="res://Utility/Meleeable.tscn" id="5_tosjs"]
+[ext_resource type="PackedScene" uid="uid://bxbsyxq4ek0cl" path="res://Utility/HitFlashHandler.tscn" id="6_j6a3e"]
 [ext_resource type="Resource" uid="uid://kuqhcmh1rxoy" path="res://Projectile/Guns/QuadChaingun.tres" id="8_fnjus"]
 [ext_resource type="PackedScene" uid="uid://dtn83xn0u1hpe" path="res://GUI/UncalibrationUI.tscn" id="13_o1w4h"]
 
@@ -28,51 +28,52 @@ shader = ExtResource("3_xdhbu")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_modifier = 0.0
 
-[node name="QuadChaingunTurret" type="StaticBody2D"]
+[node name="QuadChaingunTurret" type="StaticBody2D" unique_id=239495557]
+z_index = 1
 script = ExtResource("1_td80g")
 MachineTitle = "X4-VIPER"
 
-[node name="AggroCast" parent="." instance=ExtResource("2_yau36")]
+[node name="AggroCast" parent="." unique_id=1926336501 instance=ExtResource("2_yau36")]
 CastMagnitude = 4000.0
 TickCap = 120
 IntervalRange = Vector2i(4, 12)
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=548284231]
 shape = SubResource("RectangleShape2D_sp1nu")
 
-[node name="Destruction" parent="." instance=ExtResource("1_4oqvl")]
+[node name="Destruction" parent="." unique_id=1036755884 instance=ExtResource("1_4oqvl")]
 Delay = 3.0
 
-[node name="Firerate" type="Timer" parent="."]
+[node name="Firerate" type="Timer" parent="." unique_id=1140608804]
 
-[node name="BurstDelay" type="Timer" parent="."]
+[node name="BurstDelay" type="Timer" parent="." unique_id=1707073656]
 
-[node name="FullBody" type="Node2D" parent="."]
+[node name="FullBody" type="Node2D" parent="." unique_id=1869161592]
 
-[node name="Base" type="Sprite2D" parent="FullBody"]
+[node name="Base" type="Sprite2D" parent="FullBody" unique_id=900658603]
 material = SubResource("ShaderMaterial_311gc")
 texture = ExtResource("4_lel7y")
 
-[node name="Barrels" type="Sprite2D" parent="FullBody"]
+[node name="Barrels" type="Sprite2D" parent="FullBody" unique_id=600979617]
 material = SubResource("ShaderMaterial_oytwh")
 texture = ExtResource("5_03o35")
 
-[node name="Muzzle" type="Marker2D" parent="FullBody/Barrels"]
+[node name="Muzzle" type="Marker2D" parent="FullBody/Barrels" unique_id=153382600]
 position = Vector2(64, 0)
 
-[node name="QuadChaingun" parent="." instance=ExtResource("2_2dyvq")]
+[node name="QuadChaingun" parent="." unique_id=1050042291 instance=ExtResource("2_2dyvq")]
 GunInfo = ExtResource("8_fnjus")
 
-[node name="Shootable" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("4_a77yq")]
+[node name="Shootable" parent="." unique_id=958251952 node_paths=PackedStringArray("Collider") instance=ExtResource("4_a77yq")]
 CollisionType = 2
 Collider = NodePath("..")
 
-[node name="Meleeable" parent="." node_paths=PackedStringArray("Collider") instance=ExtResource("5_tosjs")]
+[node name="Meleeable" parent="." unique_id=1547457815 node_paths=PackedStringArray("Collider") instance=ExtResource("5_tosjs")]
 Collider = NodePath("..")
 
-[node name="HitFlashHandler" parent="." instance=ExtResource("6_j6a3e")]
+[node name="HitFlashHandler" parent="." unique_id=776453272 instance=ExtResource("6_j6a3e")]
 Duration = 0.25
 
-[node name="UncalibrationUI" parent="." node_paths=PackedStringArray("Body") instance=ExtResource("13_o1w4h")]
+[node name="UncalibrationUI" parent="." unique_id=1974610788 node_paths=PackedStringArray("Body") instance=ExtResource("13_o1w4h")]
 BoxSize = 512
 Body = NodePath("..")

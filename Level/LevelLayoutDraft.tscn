@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://b0yy8451w18eb"]
+[gd_scene format=3 uid="uid://b0yy8451w18eb"]
 
 [ext_resource type="Texture2D" uid="uid://bywfcf3of635a" path="res://Assets/grating.png" id="1_ohhdx"]
 
-[node name="Floor" type="Polygon2D"]
+[node name="Floor" type="Polygon2D" unique_id=1629365975]
 texture_repeat = 3
 position = Vector2(-24, 0)
 texture = ExtResource("1_ohhdx")

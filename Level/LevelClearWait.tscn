@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bjyg8b25bqojw"]
+[gd_scene format=3 uid="uid://bjyg8b25bqojw"]
 
-[ext_resource type="Script" path="res://Level/LevelClearWait.gd" id="1_5s6q4"]
+[ext_resource type="Script" uid="uid://6n6nkuj5asc" path="res://Level/LevelClearWait.gd" id="1_5s6q4"]
 
-[node name="LevelClearWait" type="Timer"]
+[node name="LevelClearWait" type="Timer" unique_id=24897692]
 script = ExtResource("1_5s6q4")

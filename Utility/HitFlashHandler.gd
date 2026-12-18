@@ -28,7 +28,7 @@ func assign_sprites(args: Array[Node2D]) -> void:
 		assert(is_instance_of(args[i], Node2D), ERR_INVALID_TYPE)
 		sprites.append(args[i])
 		
-		if !has_shader_material(args[i]):
+		if !has_shader_material(args[i]): ## 2025-09-26 :: What the FUCK is this?
 			shaders_present = has_shader_material(args[i])
 			args[i].material.set_shader_parameter(FLASH_COLOR, FlashColor)
 			continue #don't continue next line if even one sprite lacks material

@@ -2,27 +2,14 @@ extends CharacterBody2D
 class_name Player
 
 """
-NOTE:
-	Because this is due in 23 hours, for web export, just rebind controls
-	to "rdfg" for movement, "z" for focus, and for windows export keep everything 
-	normal
-	
-	why? Because HTML is very fucky with ctrl and shift and I lack the time to determine
-	where in the HTML/js of the export files this should be rectified
-	
-	Jank ass fix but it'll at least be playable on both web and download this way
-	(input rebinding would be better though and you should really consider doing
-	that if there's still time left before the deadline)
-	
-	
+2026-11-10-
+	minimap idea:
+		subviewport of entire stage but with reduced size, passed through a shader
+		that makes everything black and white maybe, while making the player green
+		and the enemies red
+
 	do later:
 		make LMB able to be held down
-	
-	also, do later:
-		when switching between levels, let player generate in a spawnpoint instead;
-		check if Global has the player object saved, and if so, set the position of
-		the player to the Spawnpoint; otherwise, generate a new player at the spawnpoint
-		This manner of preservation is crucial for retaining gun pickups between levels
 """
 
 enum MOVEMENT_STATES {HOVER, FOCUS, RUSH}
@@ -96,7 +83,7 @@ const SLASH_DEGREE: float = 0.2
 
 const THRUST_X_OFFSET: int = 320
 const THRUST_TIME_FACTOR: int = 22
-const THRUST_PUSH: int = 200
+const THRUST_PUSH: int = 11000
 
 const EXECUTION_ANGLE: float = (PI * 0.12)
 const EXECUTION_DEGREE: float = 0.8
@@ -249,10 +236,10 @@ func _physics_process(delta: float) -> void:
 			check_blade_collision()
 		
 		if slashing:
-			animate_slash()
+			animate_slash(delta)
 		
 		if thrusting:
-			animate_thrust()
+			animate_thrust(delta)
 		
 		if move_state == MOVEMENT_STATES.RUSH:
 			handle_rush()
@@ -264,7 +251,7 @@ func _physics_process(delta: float) -> void:
 			cool_weapon()
 		
 		if executing:
-			handle_execution()
+			handle_execution(delta)
 		
 		if overheated:
 			tick_overheat_damage()
@@ -417,7 +404,7 @@ func handle_looking() -> void: #remember that this method, as it is now, is lite
 		look_at_with_bound(GunAnchor, cursor, FOCUS_AIM_BOUND)
 		look_at_with_bound(Head, cursor, FOCUS_AIM_BOUND)
 		
-		Global.active_camera.set_focused(true)
+		Global.active_camera.set_current_zoom(MainCamera.FOCUS_ZOOM)
 		Global.active_camera.set_current_target(global_position + Vector2.from_angle(rotation).normalized() * VIEW_MARGIN_FOCUS)
 		Global.active_camera.tilt_to_angle(Head.rotation)
 	
@@ -426,9 +413,8 @@ func handle_looking() -> void: #remember that this method, as it is now, is lite
 		GunAnchor.set_rotation(0)
 		Head.set_rotation(0)
 		
-		Global.active_camera.set_focused(false)
+		Global.active_camera.set_current_zoom(MainCamera.DEFAULT_ZOOM)
 		Global.active_camera.snap_to_target(global_position + Vector2.from_angle(rotation).normalized() * VIEW_MARGIN_EXECUTION)
-	
 	
 	#elif move_state == MOVEMENT_STATES.RUSH:
 		#GunAnchor.set_rotation(0)
@@ -441,7 +427,7 @@ func handle_looking() -> void: #remember that this method, as it is now, is lite
 		GunAnchor.set_rotation(0)
 		Head.set_rotation(0)
 		
-		Global.active_camera.set_focused(false)
+		Global.active_camera.set_current_zoom(MainCamera.DEFAULT_ZOOM)
 		Global.active_camera.set_current_target(global_position + Vector2.from_angle(rotation).normalized() * VIEW_MARGIN_DEFAULT)
 		Global.active_camera.tilt_to_angle(0)
 
@@ -476,9 +462,9 @@ func trigger_slash() -> void:
 	SlashTimer.start()
 	slashing = true
 
-func animate_slash() -> void:
+func animate_slash(delta: float) -> void:
 	Blade.transform.origin = Blade.transform.origin.rotated(SLASH_ANGLE * blade_direction)
-	Blade.rotation += SLASH_DEGREE * blade_direction
+	Blade.rotation += delta * 10 * blade_direction
 
 func trigger_thrust() -> void:
 	melee_hits.clear() ## ABYSMAL DOGSHIT WARNING ##
@@ -492,8 +478,8 @@ func trigger_thrust() -> void:
 	ThrustTimer.start()
 	thrusting = true
 
-func animate_thrust() -> void:
-	Blade.translate(Vector2.from_angle(Blade.rotation + (PI * 0.5) ) * THRUST_PUSH * sin(ThrustTimer.time_left * THRUST_TIME_FACTOR))
+func animate_thrust(delta: float) -> void:
+	Blade.translate(Vector2.from_angle(Blade.rotation + (PI * 0.5) ) * THRUST_PUSH * delta * sin(ThrustTimer.time_left * THRUST_TIME_FACTOR))
 
 var melee_hits: Array[Meleeable] #very very dumb but I'm doing this anyway
 func check_blade_collision() -> void:
@@ -567,7 +553,7 @@ func trigger_execution() -> void:
 
 var execution_thrusted: bool = false
 
-func animate_execution_strike() -> void: #spin into a thrust
+func animate_execution_strike(delta: float) -> void: #spin into a thrust
 	if ExecutionTimer.time_left >= EXECUTION_TIME * 0.5:
 		Blade.transform.origin = Blade.transform.origin.rotated(EXECUTION_ANGLE * blade_direction)
 		Blade.rotation += EXECUTION_DEGREE * blade_direction
@@ -587,11 +573,11 @@ func animate_execution_movement() -> void: #animate the launch toward an enemy
 	Body.position.x = ( (ExecutionTimer.time_left * 0.5) * EXECUTION_RUSH_TIME_FACTOR * BODY_SHIFT_FACTOR)
 	GunAnchor.position.x = GUN_START.x + ( (ExecutionTimer.time_left * 0.5) * EXECUTION_RUSH_TIME_FACTOR)
 
-func handle_execution() -> void:
+func handle_execution(delta: float) -> void:
 	global_position.x = Global.interpolate_value(global_position.x, execution_point.x, 0.3, 0.5)
 	global_position.y = Global.interpolate_value(global_position.y, execution_point.y, 0.3, 0.5)
 	
-	animate_execution_strike()
+	animate_execution_strike(delta)
 	animate_execution_movement()
 
 func clear_execution() -> void:

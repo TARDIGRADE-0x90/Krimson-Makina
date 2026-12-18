@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://clrni1gwcddot"]
+[gd_scene format=3 uid="uid://clrni1gwcddot"]
 
-[ext_resource type="Script" path="res://Projectile/Projectile.gd" id="1_oed1u"]
+[ext_resource type="Script" uid="uid://d3i4cfmsj2ruc" path="res://Projectile/Projectile.gd" id="1_oed1u"]
 
-[node name="Projectile" type="Area2D" node_paths=PackedStringArray("Sprite", "Collider", "ShotLifetime")]
+[node name="Projectile" type="Area2D" unique_id=1077353385 node_paths=PackedStringArray("Sprite", "Collider", "ShotLifetime")]
 z_index = 1
 collision_layer = 0
 script = ExtResource("1_oed1u")
@@ -10,8 +10,8 @@ Sprite = NodePath("Sprite")
 Collider = NodePath("Collider")
 ShotLifetime = NodePath("ShotLifetime")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=728740940]
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=311154378]
 
-[node name="ShotLifetime" type="Timer" parent="."]
+[node name="ShotLifetime" type="Timer" parent="." unique_id=176758839]

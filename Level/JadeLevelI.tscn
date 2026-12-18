@@ -1,37 +1,37 @@
-[gd_scene load_steps=5 format=3 uid="uid://07tsixdmads0"]
+[gd_scene format=3 uid="uid://07tsixdmads0"]
 
-[ext_resource type="Script" path="res://Level/Level.gd" id="1_0ge3y"]
+[ext_resource type="Script" uid="uid://qv78m5q8an5r" path="res://Level/Level.gd" id="1_0ge3y"]
 [ext_resource type="PackedScene" uid="uid://da4qcouh7h52y" path="res://Level/JadeLevelILayout.tscn" id="1_6by1r"]
 [ext_resource type="PackedScene" uid="uid://cpbfnumyppfm7" path="res://Enemies/PlasmaTrigunTurret.tscn" id="3_poj3e"]
 [ext_resource type="PackedScene" uid="uid://bjyg8b25bqojw" path="res://Level/LevelClearWait.tscn" id="5_3664r"]
 
-[node name="JadeLevelI" type="Node" node_paths=PackedStringArray("LevelDelay", "PlayerSpawn", "Enemies")]
+[node name="JadeLevelI" type="Node" unique_id=1381867979 node_paths=PackedStringArray("LevelDelay", "PlayerSpawn", "Enemies")]
 script = ExtResource("1_0ge3y")
 LevelDelay = NodePath("LevelClearWait")
 PlayerSpawn = NodePath("PlayerSpawn")
 Enemies = NodePath("Enemies")
 
-[node name="JadeLevelILayout" parent="." instance=ExtResource("1_6by1r")]
+[node name="JadeLevelILayout" parent="." unique_id=9317672 instance=ExtResource("1_6by1r")]
 
-[node name="PlayerSpawn" type="Marker2D" parent="."]
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1307055982]
 position = Vector2(1437, -172)
 
-[node name="Enemies" type="Node" parent="."]
+[node name="Enemies" type="Node" parent="." unique_id=1491726732]
 
-[node name="PlasmaTrigunTurret" parent="Enemies" instance=ExtResource("3_poj3e")]
+[node name="PlasmaTrigunTurret" parent="Enemies" unique_id=31056057 instance=ExtResource("3_poj3e")]
 position = Vector2(-125, 1178)
 
-[node name="PlasmaTrigunTurret2" parent="Enemies" instance=ExtResource("3_poj3e")]
+[node name="PlasmaTrigunTurret2" parent="Enemies" unique_id=776668459 instance=ExtResource("3_poj3e")]
 position = Vector2(3193, 1208)
 
-[node name="PlasmaTrigunTurret3" parent="Enemies" instance=ExtResource("3_poj3e")]
+[node name="PlasmaTrigunTurret3" parent="Enemies" unique_id=1131865158 instance=ExtResource("3_poj3e")]
 position = Vector2(1568, 3478)
 
-[node name="PlasmaTrigunTurret4" parent="Enemies" instance=ExtResource("3_poj3e")]
+[node name="PlasmaTrigunTurret4" parent="Enemies" unique_id=790277160 instance=ExtResource("3_poj3e")]
 position = Vector2(983, 5427)
 
-[node name="PlasmaTrigunTurret5" parent="Enemies" instance=ExtResource("3_poj3e")]
+[node name="PlasmaTrigunTurret5" parent="Enemies" unique_id=1471796098 instance=ExtResource("3_poj3e")]
 position = Vector2(2144, 5453)
 
-[node name="LevelClearWait" parent="." instance=ExtResource("5_3664r")]
+[node name="LevelClearWait" parent="." unique_id=2088835855 instance=ExtResource("5_3664r")]
 Delay = 5.0

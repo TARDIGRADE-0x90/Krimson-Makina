@@ -32,6 +32,7 @@ const AUXILIARY_HEAT_HEADER: String = "AUXILIARY HEAT"
 
 const HEAT_WARN_FACTOR: float = 0.65
 
+const AUXILIARY_HEAT_BAR_Y: int = 420;
 const CORE_HEAT_BAR_X_FACTOR: int = 2
 
 const BATTLE_DELAY: float = 8.0
@@ -159,6 +160,7 @@ func display_optical_text() -> void:
 
 func adjust_weapon_heat(value: float) -> void:
 	AuxiliaryHeatBar.size.y = value
+	AuxiliaryHeatBar.position.y = AUXILIARY_HEAT_BAR_Y
 	AuxiliaryHeat.set_text("%6.2f %s" % [value, AUXILIARY_HEAT_SUFFIX])
 	
 	fully_cooled = (value <= 0)

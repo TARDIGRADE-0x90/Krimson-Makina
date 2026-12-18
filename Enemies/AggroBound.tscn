@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://gju4oyyv6dta"]
+[gd_scene format=3 uid="uid://gju4oyyv6dta"]
 
-[ext_resource type="Script" path="res://AggroBound.gd" id="1_s70rx"]
+[ext_resource type="Script" uid="uid://gnb5i48sraq0" path="res://AggroBound.gd" id="1_s70rx"]
 
-[node name="AggroBound" type="Node2D"]
+[node name="AggroBound" type="Node2D" unique_id=1097017719]
 script = ExtResource("1_s70rx")

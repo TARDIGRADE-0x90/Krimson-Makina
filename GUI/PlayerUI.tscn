@@ -1,33 +1,33 @@
-[gd_scene load_steps=7 format=3 uid="uid://btojetc84kpdp"]
+[gd_scene format=3 uid="uid://btojetc84kpdp"]
 
-[ext_resource type="Script" path="res://GUI/PlayerUI.gd" id="1_mbxyd"]
+[ext_resource type="Script" uid="uid://qv23a155x3ig" path="res://GUI/PlayerUI.gd" id="1_mbxyd"]
 [ext_resource type="FontVariation" uid="uid://cy1srnumm2skd" path="res://Assets/Font-Precison.tres" id="2_gei3a"]
 [ext_resource type="FontVariation" uid="uid://dh7gj3mitjm5e" path="res://Assets/Font-Precison_II.tres" id="3_3g6s7"]
 [ext_resource type="PackedScene" uid="uid://b8klsyyu7k8rx" path="res://GUI/FontExportOverride.tscn" id="3_i3abs"]
 [ext_resource type="PackedScene" uid="uid://t32j02e4nyx2" path="res://GUI/FPSLabel.tscn" id="3_jpwls"]
 [ext_resource type="FontVariation" uid="uid://dml5osi0xwm0y" path="res://Assets/Font-Precison_Warn.tres" id="4_6ie41"]
 
-[node name="PlayerUI" type="CanvasLayer"]
+[node name="PlayerUI" type="CanvasLayer" unique_id=430514351]
 script = ExtResource("1_mbxyd")
 
-[node name="OpticalIndicator" type="Control" parent="."]
+[node name="OpticalIndicator" type="Control" parent="." unique_id=302235269]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="OpticalIndicator"]
+[node name="MarginContainer" type="MarginContainer" parent="OpticalIndicator" unique_id=632616487]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="OpticalIndicator/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="OpticalIndicator/MarginContainer" unique_id=1630774790]
 layout_mode = 2
 
-[node name="OpticalLabel" type="Label" parent="OpticalIndicator/MarginContainer/VBoxContainer"]
+[node name="OpticalLabel" type="Label" parent="OpticalIndicator/MarginContainer/VBoxContainer" unique_id=1112009070]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -38,9 +38,9 @@ theme_override_font_sizes/font_size = 12
 text = "OPTICAL FEED :: ACTIVE"
 vertical_alignment = 2
 
-[node name="FontExportOverride" parent="OpticalIndicator/MarginContainer/VBoxContainer/OpticalLabel" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="OpticalIndicator/MarginContainer/VBoxContainer/OpticalLabel" unique_id=529594818 instance=ExtResource("3_i3abs")]
 
-[node name="EnemyLabel" type="Label" parent="OpticalIndicator/MarginContainer/VBoxContainer"]
+[node name="EnemyLabel" type="Label" parent="OpticalIndicator/MarginContainer/VBoxContainer" unique_id=92830536]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
@@ -49,24 +49,24 @@ theme_override_font_sizes/font_size = 16
 text = "ENEMY TITLE :: ENEMY_HEALTH"
 vertical_alignment = 2
 
-[node name="FontExportOverride" parent="OpticalIndicator/MarginContainer/VBoxContainer/EnemyLabel" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="OpticalIndicator/MarginContainer/VBoxContainer/EnemyLabel" unique_id=1440570012 instance=ExtResource("3_i3abs")]
 
-[node name="EnemyHealthBar" type="ColorRect" parent="OpticalIndicator/MarginContainer/VBoxContainer"]
-clip_contents = true
+[node name="EnemyHealthBar" type="ColorRect" parent="OpticalIndicator/MarginContainer/VBoxContainer" unique_id=1252230397]
 custom_minimum_size = Vector2(0, 12)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 0
 color = Color(0.764706, 0.713726, 0.662745, 0.65098)
 
-[node name="DestructionLabel" type="Label" parent="OpticalIndicator/MarginContainer/VBoxContainer"]
+[node name="DestructionLabel" type="Label" parent="OpticalIndicator/MarginContainer/VBoxContainer" unique_id=2109541470]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_gei3a")
 theme_override_font_sizes/font_size = 32
 text = "TARGET DESTROYED"
 
-[node name="FontExportOverride" parent="OpticalIndicator/MarginContainer/VBoxContainer/DestructionLabel" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="OpticalIndicator/MarginContainer/VBoxContainer/DestructionLabel" unique_id=1810525706 instance=ExtResource("3_i3abs")]
 
-[node name="CoreHeatPanel" type="Control" parent="."]
+[node name="CoreHeatPanel" type="Control" parent="." unique_id=1801991105]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 1240.0
@@ -77,7 +77,7 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CoreHeatPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="CoreHeatPanel" unique_id=516964481]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -91,10 +91,10 @@ grow_vertical = 0
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 24
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CoreHeatPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CoreHeatPanel/MarginContainer" unique_id=1559523839]
 layout_mode = 2
 
-[node name="CoreHeatHeader" type="Label" parent="CoreHeatPanel/MarginContainer/VBoxContainer"]
+[node name="CoreHeatHeader" type="Label" parent="CoreHeatPanel/MarginContainer/VBoxContainer" unique_id=9566915]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -104,9 +104,9 @@ text = "GUILLOTINE-07 TEMPERATURE:
 "
 horizontal_alignment = 2
 
-[node name="FontExportOverride" parent="CoreHeatPanel/MarginContainer/VBoxContainer/CoreHeatHeader" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="CoreHeatPanel/MarginContainer/VBoxContainer/CoreHeatHeader" unique_id=1021160966 instance=ExtResource("3_i3abs")]
 
-[node name="CoreHeat" type="Label" parent="CoreHeatPanel/MarginContainer/VBoxContainer"]
+[node name="CoreHeat" type="Label" parent="CoreHeatPanel/MarginContainer/VBoxContainer" unique_id=131409734]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -115,9 +115,9 @@ theme_override_font_sizes/font_size = 16
 text = "200° C FROM PEAK"
 horizontal_alignment = 2
 
-[node name="FontExportOverride" parent="CoreHeatPanel/MarginContainer/VBoxContainer/CoreHeat" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="CoreHeatPanel/MarginContainer/VBoxContainer/CoreHeat" unique_id=1124733595 instance=ExtResource("3_i3abs")]
 
-[node name="CoreHeatBar" type="ColorRect" parent="CoreHeatPanel"]
+[node name="CoreHeatBar" type="ColorRect" parent="CoreHeatPanel" unique_id=981028577]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 1
 anchors_preset = 3
@@ -135,7 +135,7 @@ rotation = 3.14159
 mouse_filter = 2
 color = Color(1, 0.717647, 0.611765, 0.580392)
 
-[node name="AuxiliaryHeatPanel" type="Control" parent="."]
+[node name="AuxiliaryHeatPanel" type="Control" parent="." unique_id=336023463]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,9 +144,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AuxiliaryHeatBar" type="ColorRect" parent="AuxiliaryHeatPanel"]
+[node name="AuxiliaryHeatBar" type="ColorRect" parent="AuxiliaryHeatPanel" unique_id=1264216161]
 custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
+layout_mode = 0
 offset_left = 144.0
 offset_top = 420.0
 offset_right = 176.0
@@ -158,7 +158,7 @@ size_flags_horizontal = 4
 mouse_filter = 2
 color = Color(1, 0.603922, 0.486275, 0.419608)
 
-[node name="AuxiliaryHeatVisual" type="MarginContainer" parent="AuxiliaryHeatPanel"]
+[node name="AuxiliaryHeatVisual" type="MarginContainer" parent="AuxiliaryHeatPanel" unique_id=211972099]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -171,14 +171,14 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 120
 
-[node name="AuxiliaryHeatLimit" type="ColorRect" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual"]
+[node name="AuxiliaryHeatLimit" type="ColorRect" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual" unique_id=614904491]
 custom_minimum_size = Vector2(64, 4)
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 color = Color(1, 1, 1, 0.784314)
 
-[node name="OverheatWarning" type="Label" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit"]
+[node name="OverheatWarning" type="Label" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit" unique_id=381858612]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -197,9 +197,9 @@ text = "OVERHEATING"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FontExportOverride" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit/OverheatWarning" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit/OverheatWarning" unique_id=2083530521 instance=ExtResource("3_i3abs")]
 
-[node name="AuxiliaryMaxHeat" type="Label" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit"]
+[node name="AuxiliaryMaxHeat" type="Label" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit" unique_id=1902140319]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -218,16 +218,16 @@ text = "MAX: 150° C"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FontExportOverride" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit/AuxiliaryMaxHeat" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual/AuxiliaryHeatLimit/AuxiliaryMaxHeat" unique_id=1029292415 instance=ExtResource("3_i3abs")]
 
-[node name="AuxiliaryHeatBase" type="ColorRect" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual"]
+[node name="AuxiliaryHeatBase" type="ColorRect" parent="AuxiliaryHeatPanel/AuxiliaryHeatVisual" unique_id=844153148]
 custom_minimum_size = Vector2(64, 4)
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 2
 color = Color(1, 1, 1, 0.784314)
 
-[node name="MarginContainer" type="MarginContainer" parent="AuxiliaryHeatPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="AuxiliaryHeatPanel" unique_id=242097589]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -239,10 +239,10 @@ theme_override_constants/margin_left = 48
 theme_override_constants/margin_top = 480
 theme_override_constants/margin_right = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="AuxiliaryHeatPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="AuxiliaryHeatPanel/MarginContainer" unique_id=1286294422]
 layout_mode = 2
 
-[node name="AuxiliaryHeatHeader" type="Label" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer"]
+[node name="AuxiliaryHeatHeader" type="Label" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer" unique_id=175017931]
 layout_mode = 2
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_gei3a")
@@ -250,9 +250,9 @@ theme_override_font_sizes/font_size = 15
 text = "AUXILIARY HEAT"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer/AuxiliaryHeatHeader" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer/AuxiliaryHeatHeader" unique_id=446740189 instance=ExtResource("3_i3abs")]
 
-[node name="AuxiliaryHeat" type="Label" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer"]
+[node name="AuxiliaryHeat" type="Label" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer" unique_id=881464448]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.756863, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -262,9 +262,9 @@ theme_override_font_sizes/font_size = 24
 text = "00.00° C"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer/AuxiliaryHeat" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="AuxiliaryHeatPanel/MarginContainer/VBoxContainer/AuxiliaryHeat" unique_id=1149738433 instance=ExtResource("3_i3abs")]
 
-[node name="CriticalPanel" type="Control" parent="."]
+[node name="CriticalPanel" type="Control" parent="." unique_id=547236269]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -275,7 +275,7 @@ offset_bottom = 40.0
 grow_horizontal = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CriticalPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="CriticalPanel" unique_id=1024991640]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -286,7 +286,7 @@ offset_bottom = 40.0
 grow_horizontal = 2
 theme_override_constants/margin_top = 20
 
-[node name="CriticalLabel" type="Label" parent="CriticalPanel/MarginContainer"]
+[node name="CriticalLabel" type="Label" parent="CriticalPanel/MarginContainer" unique_id=355966073]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -297,15 +297,15 @@ theme_override_font_sizes/font_size = 26
 text = "CRITICAL  STRIKE"
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="CriticalPanel/MarginContainer/CriticalLabel" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="CriticalPanel/MarginContainer/CriticalLabel" unique_id=480820224 instance=ExtResource("3_i3abs")]
 
-[node name="BattleDelay" type="Timer" parent="."]
+[node name="BattleDelay" type="Timer" parent="." unique_id=2068530919]
 
-[node name="DestroyFlicker" type="Timer" parent="."]
+[node name="DestroyFlicker" type="Timer" parent="." unique_id=911401069]
 
-[node name="CriticalFlicker" type="Timer" parent="."]
+[node name="CriticalFlicker" type="Timer" parent="." unique_id=32608786]
 
-[node name="FPS" type="MarginContainer" parent="."]
+[node name="FPS" type="MarginContainer" parent="." unique_id=1756364625]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -316,10 +316,10 @@ size_flags_horizontal = 4
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 
-[node name="FPSLabel" parent="FPS" instance=ExtResource("3_jpwls")]
+[node name="FPSLabel" parent="FPS" unique_id=1829242871 instance=ExtResource("3_jpwls")]
 layout_mode = 2
 
-[node name="AllClearLabel" type="Label" parent="."]
+[node name="AllClearLabel" type="Label" parent="." unique_id=1586894658]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -338,4 +338,4 @@ text = "ALL CLEAR
 Relocating..."
 horizontal_alignment = 1
 
-[node name="FontExportOverride" parent="AllClearLabel" instance=ExtResource("3_i3abs")]
+[node name="FontExportOverride" parent="AllClearLabel" unique_id=847153104 instance=ExtResource("3_i3abs")]

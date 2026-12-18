@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cru1v521q38em"]
+[gd_scene format=3 uid="uid://cru1v521q38em"]
 
-[ext_resource type="Script" path="res://Enemies/MoveBoundCast.gd" id="1_mf0n8"]
+[ext_resource type="Script" uid="uid://bgok27lkfth1k" path="res://Enemies/MoveBoundCast.gd" id="1_mf0n8"]
 
-[node name="MoveBoundCast" type="RayCast2D"]
+[node name="MoveBoundCast" type="RayCast2D" unique_id=184040666]
 script = ExtResource("1_mf0n8")

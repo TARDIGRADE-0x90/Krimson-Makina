@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ProjectileData" load_steps=4 format=3 uid="uid://brsdp16dmltpn"]
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://brsdp16dmltpn"]
 
 [ext_resource type="Texture2D" uid="uid://b0nor3piqvlty" path="res://Assets/uranium_round.png" id="1_ceqpg"]
 [ext_resource type="Shape2D" uid="uid://digaijsmdlkpe" path="res://Projectile/ProjectileColliders/ColliderNarrow.tres" id="1_p3n82"]
-[ext_resource type="Script" path="res://Projectile/ProjectileData.gd" id="2_hrxo7"]
+[ext_resource type="Script" uid="uid://c8w5e0w33kpwr" path="res://Projectile/ProjectileData.gd" id="2_hrxo7"]
 
 [resource]
 script = ExtResource("2_hrxo7")
